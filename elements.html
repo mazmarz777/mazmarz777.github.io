@@ -11,6 +11,387 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
 		<link rel="stylesheet" href="assets/css/main.css" />
 		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+		<style>
+			.powerups-section {
+				margin: 3em 0;
+			}
+
+			.how-to-play-section {
+				position: relative;
+				margin: 3em 0 4em;
+				padding: 2.5em;
+				overflow: hidden;
+				background:
+					radial-gradient(circle at 12px 18px, rgba(255, 255, 255, 0.7) 1px, transparent 1.5px),
+					radial-gradient(circle at 78px 52px, rgba(85, 240, 207, 0.75) 1px, transparent 1.5px),
+					radial-gradient(circle at 48% 35%, rgba(87, 99, 180, 0.32), transparent 22%),
+					radial-gradient(circle at 88% 12%, rgba(85, 240, 207, 0.16), transparent 24%),
+					radial-gradient(circle at 8% 95%, rgba(120, 78, 190, 0.24), transparent 25%),
+					linear-gradient(145deg, rgba(18, 23, 48, 0.98), rgba(31, 36, 68, 0.98));
+				background-size: 96px 96px, 132px 132px, auto, auto, auto, auto;
+				border: 1px solid rgba(123, 164, 225, 0.16);
+				border-radius: 18px;
+				box-shadow: 0 18px 45px rgba(0, 0, 0, 0.28), inset 0 0 70px rgba(34, 74, 120, 0.12);
+			}
+
+			.how-to-play-section::before {
+				content: "";
+				position: absolute;
+				z-index: 0;
+				top: -120px;
+				right: -75px;
+				width: 260px;
+				height: 260px;
+				border: 1px solid rgba(85, 240, 207, 0.16);
+				border-radius: 50%;
+				box-shadow:
+					inset 0 0 55px rgba(85, 240, 207, 0.055),
+					0 0 45px rgba(85, 240, 207, 0.035);
+			}
+
+			.how-to-play-section::after {
+				content: "";
+				position: absolute;
+				z-index: 0;
+				right: 35px;
+				top: 38px;
+				width: 9px;
+				height: 9px;
+				border-radius: 50%;
+				background: #55f0cf;
+				box-shadow:
+					0 0 12px rgba(85, 240, 207, 0.9),
+					-55px 75px 0 -2px rgba(255, 255, 255, 0.8),
+					-380px 22px 0 -3px rgba(255, 255, 255, 0.65),
+					-520px -8px 0 -3px rgba(85, 240, 207, 0.65);
+			}
+
+			.how-to-play-section > * {
+				position: relative;
+				z-index: 1;
+			}
+
+			.controls-intro {
+				margin: 0 0 1.75em;
+				color: rgba(255, 255, 255, 0.68);
+				font-size: 0.95em;
+				letter-spacing: 0.04em;
+			}
+
+			.controls-grid {
+				display: grid;
+				grid-template-columns: repeat(3, minmax(0, 1fr));
+				gap: 1.25em;
+			}
+
+			.control-card {
+				position: relative;
+				display: flex;
+				flex-direction: column;
+				justify-content: space-between;
+				min-height: 150px;
+				padding: 1.35em 1.35em 1.25em;
+				overflow: hidden;
+				background:
+					radial-gradient(circle at 85% 15%, rgba(85, 240, 207, 0.09), transparent 18%),
+					rgba(9, 14, 39, 0.62);
+				border: 1px solid rgba(143, 171, 226, 0.14);
+				border-radius: 12px;
+				transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+			}
+
+			.control-card::after {
+				content: "";
+				position: absolute;
+				right: 16px;
+				bottom: 14px;
+				width: 4px;
+				height: 4px;
+				border-radius: 50%;
+				background: rgba(255, 255, 255, 0.7);
+				box-shadow:
+					-12px 8px 0 -1px rgba(255, 255, 255, 0.35),
+					-20px -18px 0 -1px rgba(85, 240, 207, 0.35);
+			}
+
+			.control-card:hover {
+				transform: translateY(-5px);
+				background: rgba(255, 255, 255, 0.075);
+				border-color: rgba(85, 240, 207, 0.35);
+			}
+
+			.control-keys {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: center;
+				gap: 0.45em;
+				min-height: 58px;
+			}
+
+			.control-key {
+				display: inline-grid;
+				min-width: 46px;
+				height: 46px;
+				padding: 0 0.7em;
+				place-items: center;
+				border: 1px solid rgba(85, 240, 207, 0.55);
+				border-bottom: 5px solid rgba(85, 240, 207, 0.65);
+				border-radius: 8px;
+				color: #55f0cf;
+				background: linear-gradient(145deg, rgba(85, 240, 207, 0.14), rgba(85, 240, 207, 0.04));
+				font-family: Raleway, Helvetica, sans-serif;
+				font-size: 0.72em;
+				font-weight: 700;
+				letter-spacing: 0.08em;
+				box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+			}
+
+			.control-card p {
+				margin: 1.1em 0 0;
+				color: #ffffff;
+				font-family: Raleway, Helvetica, sans-serif;
+				font-size: 0.78em;
+				font-weight: 700;
+				letter-spacing: 0.14em;
+				line-height: 1.5;
+				text-transform: uppercase;
+			}
+
+			.powerups-grid {
+				display: grid;
+				grid-template-columns: repeat(2, minmax(0, 1fr));
+				gap: 1.5em;
+			}
+
+			.powerup-card {
+				min-height: 155px;
+				padding: 2em 2em 1.75em;
+				background: rgba(54, 58, 92, 0.82);
+				border: 1px solid rgba(255, 255, 255, 0.08);
+				border-radius: 10px;
+				box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+			}
+
+			.powerup-heading {
+				display: flex;
+				align-items: center;
+				gap: 0.8em;
+				margin: 0 0 0.8em;
+				font-family: Raleway, Helvetica, sans-serif;
+				font-size: 1.05em;
+				font-weight: 700;
+				letter-spacing: 0.16em;
+				line-height: 1.35;
+				text-transform: uppercase;
+			}
+
+			.powerup-icon {
+				display: inline-grid;
+				flex: 0 0 42px;
+				width: 42px;
+				height: 42px;
+				place-items: center;
+				border-radius: 50%;
+				color: #55f0cf;
+				background: rgba(85, 240, 207, 0.11);
+				font-size: 1.25em;
+			}
+
+			.powerup-card.rapid .powerup-icon {
+				color: #ffad55;
+				background: rgba(255, 173, 85, 0.11);
+			}
+
+			.powerup-card.health .powerup-icon {
+				color: #55f0cf;
+				background: rgba(85, 240, 207, 0.11);
+			}
+
+			.powerup-card.magnet .powerup-icon {
+				color: #bd86ff;
+				background: rgba(189, 134, 255, 0.11);
+			}
+
+			.powerup-card p {
+				margin: 0;
+				color: rgba(255, 255, 255, 0.72);
+				font-size: 0.95em;
+				letter-spacing: 0.04em;
+				line-height: 1.8;
+			}
+
+			.game-intel-section {
+				position: relative;
+				margin: 4em 0;
+				padding: 2.5em;
+				overflow: hidden;
+				background:
+					radial-gradient(circle at 100% 0, rgba(189, 134, 255, 0.14), transparent 30%),
+					linear-gradient(145deg, rgba(23, 28, 54, 0.96), rgba(39, 43, 74, 0.96));
+				border: 1px solid rgba(123, 164, 225, 0.18);
+				border-radius: 18px;
+				box-shadow: 0 18px 45px rgba(0, 0, 0, 0.2);
+			}
+
+			.game-intel-section > * {
+				position: relative;
+				z-index: 1;
+			}
+
+			.intel-eyebrow,
+			.intel-card-label {
+				color: #55f0cf;
+				font-family: Raleway, Helvetica, sans-serif;
+				font-size: 0.68em;
+				font-weight: 700;
+				letter-spacing: 0.18em;
+				text-transform: uppercase;
+			}
+
+			.intel-heading {
+				max-width: 680px;
+				margin-bottom: 2em;
+			}
+
+			.intel-heading h3 {
+				margin: 0.55em 0 0.4em;
+			}
+
+			.intel-heading p,
+			.intel-card p,
+			.intel-tip p {
+				color: rgba(255, 255, 255, 0.72);
+				letter-spacing: 0.03em;
+				line-height: 1.8;
+			}
+
+			.intel-heading p {
+				margin: 0;
+			}
+
+			.intel-cards {
+				display: grid;
+				grid-template-columns: repeat(3, minmax(0, 1fr));
+				gap: 1em;
+			}
+
+			.intel-card {
+				padding: 1.5em;
+				background: rgba(9, 14, 39, 0.56);
+				border: 1px solid rgba(143, 171, 226, 0.16);
+				border-radius: 12px;
+				transition: transform 0.25s ease, border-color 0.25s ease;
+			}
+
+			.intel-card:hover {
+				transform: translateY(-4px);
+				border-color: rgba(85, 240, 207, 0.42);
+			}
+
+			.intel-card-icon {
+				display: grid;
+				width: 44px;
+				height: 44px;
+				margin: 1.2em 0 1em;
+				place-items: center;
+				border-radius: 12px;
+				color: #55f0cf;
+				background: rgba(85, 240, 207, 0.12);
+				font-size: 1.15em;
+			}
+
+			.intel-card:nth-child(2) .intel-card-icon {
+				color: #ffad55;
+				background: rgba(255, 173, 85, 0.12);
+			}
+
+			.intel-card:nth-child(3) .intel-card-icon {
+				color: #bd86ff;
+				background: rgba(189, 134, 255, 0.14);
+			}
+
+			.intel-card h4,
+			.intel-tip h4 {
+				margin: 0 0 0.65em;
+				font-size: 0.9em;
+				letter-spacing: 0.12em;
+				text-transform: uppercase;
+			}
+
+			.intel-card p,
+			.intel-tip p {
+				margin: 0;
+				font-size: 0.9em;
+			}
+
+			.intel-footer {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				gap: 1.5em;
+				margin-top: 1.25em;
+				padding: 1.5em;
+				background: rgba(85, 240, 207, 0.07);
+				border: 1px solid rgba(85, 240, 207, 0.18);
+				border-radius: 12px;
+			}
+
+			.intel-tip {
+				max-width: 600px;
+			}
+
+			.intel-tip h4 {
+				color: #55f0cf;
+			}
+
+			@media screen and (max-width: 980px) {
+				.how-to-play-section {
+					padding: 2em;
+				}
+
+				.controls-grid {
+					grid-template-columns: repeat(2, minmax(0, 1fr));
+				}
+
+				.intel-cards {
+					grid-template-columns: 1fr;
+				}
+			}
+
+			@media screen and (max-width: 736px) {
+				.powerups-grid {
+					grid-template-columns: 1fr;
+					gap: 1em;
+				}
+
+				.controls-grid {
+					grid-template-columns: 1fr;
+					gap: 0.75em;
+				}
+
+				.how-to-play-section {
+					padding: 1.5em;
+				}
+
+				.control-card {
+					min-height: 125px;
+				}
+
+				.powerup-card {
+					min-height: 0;
+					padding: 1.5em;
+				}
+
+				.game-intel-section {
+					padding: 1.5em;
+				}
+
+				.intel-footer {
+					align-items: flex-start;
+					flex-direction: column;
+				}
+			}
+		</style>
 	</head>
 	<body class="is-preload">
 
@@ -32,7 +413,8 @@
 							<ul class="links">
 								<li><a href="index.html">Home</a></li>
 								<li><a href="generic.html">Generic</a></li>
-								<li><a href="elements.html">Elements</a></li>
+								<li><a href="elements.html">pygame</a></li>
+								<li><a href="marker-production.html">Marker production</a></li>
 								<li><a href="#">Log In</a></li>
 								<li><a href="#">Sign Up</a></li>
 							</ul>
@@ -42,10 +424,10 @@
 
 				<!-- Wrapper -->
 					<section id="wrapper">
-						<header>
+						<header style="background-color: #2e3141; background-image: linear-gradient(to top, rgba(46, 49, 65, 0.75), rgba(46, 49, 65, 0.75)), url('images/poster.png'); background-position: center; background-size: cover; background-repeat: no-repeat;">
 							<div class="inner">
-								<h2>Elements</h2>
-								<p>Phasellus non pulvinar erat. Fusce tincidunt nisl eget ipsum.</p>
+								<h2>PYGAME</h2>
+								<p>Game description:The game is a shooting game that shoots bullets to different sizes of asteroids.When you shoot the larger asteroids they split into 2 smaller asteroids but if you shoot the smaller one it disappears and you get points.</p>
 							</div>
 						</header>
 
@@ -53,104 +435,129 @@
 							<div class="wrapper">
 								<div class="inner">
 
-									<section>
-										<h3 class="major">Text</h3>
-										<p>This is <b>bold</b> and this is <strong>strong</strong>. This is <i>italic</i> and this is <em>emphasized</em>.
-										This is <sup>superscript</sup> text and this is <sub>subscript</sub> text.
-										This is <u>underlined</u> and this is code: <code>for (;;) { ... }</code>. Finally, <a href="#">this is a link</a>.</p>
-										<h4>Blockquote</h4>
-										<blockquote>Fringilla nisl. Donec accumsan interdum nisi, quis tincidunt felis sagittis eget tempus euismod. Vestibulum ante ipsum primis in faucibus vestibulum. Blandit adipiscing eu felis iaculis volutpat ac adipiscing accumsan faucibus. Vestibulum ante ipsum primis in faucibus lorem ipsum dolor sit amet nullam adipiscing eu felis.</blockquote>
-										<h4>Preformatted</h4>
-										<pre><code>i = 0;
+									<section class="how-to-play-section" id="how-to-play">
+										<h3 class="major">How to Play</h3>
+										<p class="controls-intro">Master the controls and survive the asteroid storm.</p>
+										<div class="controls-grid">
+											<article class="control-card">
+												<div class="control-keys" aria-label="W A S D or arrow keys">
+													<span class="control-key">WASD</span>
+													<span class="control-key">ARROWS</span>
+												</div>
+												<p>Move the ship</p>
+											</article>
 
-while (!deck.isInOrder()) {
-  print 'Iteration ' + i;
-  deck.shuffle();
-  i++;
-}
+											<article class="control-card">
+												<div class="control-keys">
+													<span class="control-key">SPACE</span>
+												</div>
+												<p>Shoot</p>
+											</article>
 
-print 'It took ' + i + ' iterations to sort the deck.';</code></pre>
+											<article class="control-card">
+												<div class="control-keys">
+													<span class="control-key">P</span>
+												</div>
+												<p>Pause / unpause</p>
+											</article>
+
+											<article class="control-card">
+												<div class="control-keys">
+													<span class="control-key">R</span>
+												</div>
+												<p>Restart after you die</p>
+											</article>
+
+											<article class="control-card">
+												<div class="control-keys">
+													<span class="control-key">ENTER</span>
+												</div>
+												<p>Start from the menu</p>
+											</article>
+
+											<article class="control-card">
+												<div class="control-keys">
+													<span class="control-key">ESC</span>
+												</div>
+												<p>Quit</p>
+											</article>
+										</div>
 									</section>
 
-									<section>
-										<h3 class="major">Lists</h3>
-										<div class="row">
-											<div class="col-6 col-12-medium">
-												<h4>Unordered</h4>
-												<ul>
-													<li>Dolor pulvinar etiam.</li>
-													<li>Sagittis adipiscing.</li>
-													<li>Felis enim feugiat.</li>
-												</ul>
-												<h4>Alternate</h4>
-												<ul class="alt">
-													<li>Dolor pulvinar etiam.</li>
-													<li>Sagittis adipiscing.</li>
-													<li>Felis enim feugiat.</li>
-												</ul>
-											</div>
-											<div class="col-6 col-12-medium">
-												<h4>Ordered</h4>
-												<ol>
-													<li>Dolor pulvinar etiam.</li>
-													<li>Etiam vel felis viverra.</li>
-													<li>Felis enim feugiat.</li>
-													<li>Dolor pulvinar etiam.</li>
-													<li>Etiam vel felis lorem.</li>
-													<li>Felis enim et feugiat.</li>
-												</ol>
-												<h4>Icons</h4>
-												<ul class="icons">
-													<li><a href="#" class="icon brands fa-twitter"><span class="label">Twitter</span></a></li>
-													<li><a href="#" class="icon brands fa-facebook-f"><span class="label">Facebook</span></a></li>
-													<li><a href="#" class="icon brands fa-instagram"><span class="label">Instagram</span></a></li>
-													<li><a href="#" class="icon brands fa-github"><span class="label">Github</span></a></li>
-												</ul>
-											</div>
+									<section class="powerups-section">
+										<h3 class="major">Power-Ups</h3>
+										<div class="powerups-grid">
+											<article class="powerup-card shield">
+												<h4 class="powerup-heading">
+													<span class="powerup-icon"><span class="icon solid fa-shield-alt"></span></span>
+													Shield
+												</h4>
+												<p>You can't take damage for a few seconds.</p>
+											</article>
+
+											<article class="powerup-card rapid">
+												<h4 class="powerup-heading">
+													<span class="powerup-icon"><span class="icon solid fa-bolt"></span></span>
+													Rapid Fire
+												</h4>
+												<p>You shoot much faster for a few seconds.</p>
+											</article>
+
+											<article class="powerup-card health">
+												<h4 class="powerup-heading">
+													<span class="powerup-icon"><span class="icon solid fa-heart"></span></span>
+													Health
+												</h4>
+												<p>Instantly heals your hull.</p>
+											</article>
+
+											<article class="powerup-card magnet">
+												<h4 class="powerup-heading">
+													<span class="powerup-icon"><span class="icon solid fa-magnet"></span></span>
+													Magnet
+												</h4>
+												<p>Nearby crystals fly toward your ship automatically.</p>
+											</article>
 										</div>
-										<h4>Actions</h4>
-										<div class="row">
-											<div class="col-6 col-12-medium">
-												<ul class="actions">
-													<li><a href="#" class="button primary">Default</a></li>
-													<li><a href="#" class="button">Default</a></li>
-												</ul>
-												<ul class="actions small">
-													<li><a href="#" class="button primary small">Small</a></li>
-													<li><a href="#" class="button small">Small</a></li>
-												</ul>
-												<ul class="actions stacked">
-													<li><a href="#" class="button primary">Default</a></li>
-													<li><a href="#" class="button">Default</a></li>
-												</ul>
-												<ul class="actions stacked small">
-													<li><a href="#" class="button primary small">Small</a></li>
-													<li><a href="#" class="button small">Small</a></li>
-												</ul>
-											</div>
-											<div class="col-6 col-12-medium">
-												<ul class="actions stacked">
-													<li><a href="#" class="button primary fit">Default</a></li>
-													<li><a href="#" class="button fit">Default</a></li>
-												</ul>
-												<ul class="actions stacked small">
-													<li><a href="#" class="button primary small fit">Small</a></li>
-													<li><a href="#" class="button small fit">Small</a></li>
-												</ul>
-											</div>
+									</section>
+
+									<section class="game-intel-section">
+										<div class="intel-heading">
+											<span class="intel-eyebrow">MISSION INTEL / ASTEROID BELT</span>
+											<h3 class="major">Inside the Asteroid Field</h3>
+											<p>One tiny ship. A whole field of fast-moving rocks. Make every shot count and carve out a high score.</p>
 										</div>
-										<h4>Pagination</h4>
-										<ul class="pagination">
-											<li><span class="button small disabled">Prev</span></li>
-											<li><a href="#" class="page active">1</a></li>
-											<li><a href="#" class="page">2</a></li>
-											<li><a href="#" class="page">3</a></li>
-											<li><span>&hellip;</span></li>
-											<li><a href="#" class="page">8</a></li>
-											<li><a href="#" class="page">9</a></li>
-											<li><a href="#" class="page">10</a></li>
-											<li><a href="#" class="button small">Next</a></li>
-										</ul>
+
+										<div class="intel-cards">
+											<article class="intel-card">
+												<span class="intel-card-label">01 / BREAK</span>
+												<span class="intel-card-icon icon solid fa-bullseye" aria-hidden="true"></span>
+												<h4>Break the giants</h4>
+												<p>A hit on a large asteroid splits it into two smaller, quicker targets. Stay sharp when the field gets busy.</p>
+											</article>
+
+											<article class="intel-card">
+												<span class="intel-card-label">02 / SURVIVE</span>
+												<span class="intel-card-icon icon solid fa-space-shuttle" aria-hidden="true"></span>
+												<h4>Keep moving</h4>
+												<p>Steer through the gaps, keep your distance, and avoid getting boxed in by incoming debris.</p>
+											</article>
+
+											<article class="intel-card">
+												<span class="intel-card-label">03 / SCORE</span>
+												<span class="intel-card-icon icon solid fa-star" aria-hidden="true"></span>
+												<h4>Clear the fragments</h4>
+												<p>Smaller asteroids disappear when hit and reward points. Track them down to push your score higher.</p>
+											</article>
+										</div>
+
+										<div class="intel-footer">
+											<div class="intel-tip">
+												<h4>Flight tip</h4>
+												<p>Large targets don't vanish in one hit. Make room to dodge the fragments, then line up your next shot.</p>
+											</div>
+											<a href="#how-to-play" class="button primary">View the controls</a>
+										</div>
 									</section>
 
 									<section>

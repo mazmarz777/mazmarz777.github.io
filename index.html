@@ -11,6 +11,26 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
 		<link rel="stylesheet" href="assets/css/main.css" />
 		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+		<style>
+			.poster-image,
+			.marker-image {
+				aspect-ratio: 1;
+			}
+
+			.poster-image img,
+			.marker-image img {
+				height: 100%;
+				object-fit: cover;
+			}
+
+			.poster-image img {
+				object-position: center 12%;
+			}
+
+			.marker-image img {
+				object-position: center;
+			}
+		</style>
 	</head>
 	<body class="is-preload">
 
@@ -32,7 +52,8 @@
 							<ul class="links">
 								<li><a href="index.html">Home</a></li>
 								<li><a href="generic.html">Generic</a></li>
-								<li><a href="elements.html">Elements</a></li>
+								<li><a href="elements.html">pygame</a></li>
+								<li><a href="marker-production.html">Marker production</a></li>
 								<li><a href="#">Log In</a></li>
 								<li><a href="#">Sign Up</a></li>
 							</ul>
@@ -44,8 +65,8 @@
 					<section id="banner">
 						<div class="inner">
 							<div class="logo"><span class="icon fa-gem"></span></div>
-							<h2>This is Solid State</h2>
-							<p>Another free + fully responsive site template by <a href="http://html5up.net">HTML5 UP</a></p>
+							<h2>Mazvita Marozva</h2>
+							<p>my website</p>
 						</div>
 					</section>
 
@@ -55,11 +76,11 @@
 						<!-- One -->
 							<section id="one" class="wrapper spotlight style1">
 								<div class="inner">
-									<a href="#" class="image"><img src="images/pic01.jpg" alt="" /></a>
+									<a href="#" class="image poster-image"><img src="images/poster.png" alt="Cosmic Salvage space arcade game poster" /></a>
 									<div class="content">
-										<h2 class="major">Magna arcu feugiat</h2>
-										<p>Lorem ipsum dolor sit amet, etiam lorem adipiscing elit. Cras turpis ante, nullam sit amet turpis non, sollicitudin posuere urna. Mauris id tellus arcu. Nunc vehicula id nulla dignissim dapibus. Nullam ultrices, neque et faucibus viverra, ex nulla cursus.</p>
-										<a href="#" class="special">Learn more</a>
+										<h2 class="major">Cosmic Salvage</h2>
+										<p>The asteroid belt is closing in. Blast massive rocks, dodge the fragments, and grab power-ups as you chase a new high score. How long can you survive?</p>
+										<a href="elements.html" class="special">Learn more</a>
 									</div>
 								</div>
 							</section>
@@ -67,23 +88,11 @@
 						<!-- Two -->
 							<section id="two" class="wrapper alt spotlight style2">
 								<div class="inner">
-									<a href="#" class="image"><img src="images/pic02.jpg" alt="" /></a>
+									<a href="#" class="image marker-image"><img src="images/marker.png" alt="A white and yellow marker disassembled into its parts" /></a>
 									<div class="content">
-										<h2 class="major">Tempus adipiscing</h2>
-										<p>Lorem ipsum dolor sit amet, etiam lorem adipiscing elit. Cras turpis ante, nullam sit amet turpis non, sollicitudin posuere urna. Mauris id tellus arcu. Nunc vehicula id nulla dignissim dapibus. Nullam ultrices, neque et faucibus viverra, ex nulla cursus.</p>
-										<a href="#" class="special">Learn more</a>
-									</div>
-								</div>
-							</section>
-
-						<!-- Three -->
-							<section id="three" class="wrapper spotlight style3">
-								<div class="inner">
-									<a href="#" class="image"><img src="images/pic03.jpg" alt="" /></a>
-									<div class="content">
-										<h2 class="major">Nullam dignissim</h2>
-										<p>Lorem ipsum dolor sit amet, etiam lorem adipiscing elit. Cras turpis ante, nullam sit amet turpis non, sollicitudin posuere urna. Mauris id tellus arcu. Nunc vehicula id nulla dignissim dapibus. Nullam ultrices, neque et faucibus viverra, ex nulla cursus.</p>
-										<a href="#" class="special">Learn more</a>
+										<h2 class="major">my very own marker</h2>
+										<p>Step onto the marker production line, where the body, ink-holding core, plug, and cap come together to create a tool ready to make its mark. Discover how each part plays its role.</p>
+										<a href="marker-production.html" class="special">Learn more</a>
 									</div>
 								</div>
 							</section>
