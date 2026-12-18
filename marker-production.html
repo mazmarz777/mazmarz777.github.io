@@ -11,6 +11,154 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
 		<link rel="stylesheet" href="assets/css/main.css" />
 		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+		<style>
+			.production-project {
+				margin-top: 4em;
+				padding: 2em;
+				border: 1px solid rgba(255, 255, 255, 0.12);
+				border-radius: 12px;
+				background: rgba(36, 40, 58, 0.72);
+			}
+
+			.project-intro {
+				max-width: 760px;
+				color: rgba(255, 255, 255, 0.76);
+			}
+
+			.project-tags {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.6em;
+				margin: 1.5em 0 2em;
+				padding: 0;
+				list-style: none;
+			}
+
+			.project-tags li {
+				padding: 0.45em 0.8em;
+				border: 1px solid rgba(85, 240, 207, 0.32);
+				border-radius: 999px;
+				color: #8af3dc;
+				font-size: 0.75em;
+				letter-spacing: 0.08em;
+				text-transform: uppercase;
+			}
+
+			.project-flow {
+				display: grid;
+				grid-template-columns: repeat(5, minmax(0, 1fr));
+				gap: 0.75em;
+				margin: 1.5em 0 3em;
+			}
+
+			.project-flow span {
+				padding: 1em 0.6em;
+				border: 1px solid rgba(255, 255, 255, 0.12);
+				border-radius: 8px;
+				background: rgba(15, 19, 34, 0.45);
+				color: #fff;
+				font-family: Raleway, Helvetica, sans-serif;
+				font-size: 0.72em;
+				font-weight: 700;
+				letter-spacing: 0.08em;
+				text-align: center;
+				text-transform: uppercase;
+			}
+
+			.project-capabilities {
+				display: grid;
+				grid-template-columns: repeat(2, minmax(0, 1fr));
+				gap: 1em;
+				margin: 1.5em 0 3em;
+			}
+
+			.project-capability {
+				padding: 1.35em;
+				border: 1px solid rgba(255, 255, 255, 0.1);
+				border-radius: 9px;
+				background: rgba(15, 19, 34, 0.4);
+			}
+
+			.project-capability h4 {
+				margin-bottom: 0.6em;
+				color: #8af3dc;
+				font-size: 0.8em;
+				letter-spacing: 0.12em;
+				text-transform: uppercase;
+			}
+
+			.project-capability p {
+				margin: 0;
+				color: rgba(255, 255, 255, 0.72);
+				font-size: 0.9em;
+				line-height: 1.7;
+			}
+
+			.project-resources {
+				display: grid;
+				grid-template-columns: repeat(2, minmax(0, 1fr));
+				gap: 1.5em;
+				margin-top: 1.5em;
+			}
+
+			.project-resource-panel {
+				padding: 1.5em;
+				border: 1px solid rgba(255, 255, 255, 0.1);
+				border-radius: 9px;
+				background: rgba(15, 19, 34, 0.4);
+			}
+
+			.project-resource-panel h4 {
+				margin-bottom: 1em;
+			}
+
+			.project-resource-panel ol,
+			.project-resource-panel ul {
+				margin-bottom: 0;
+			}
+
+			.project-resource-panel li {
+				margin-bottom: 0.45em;
+				color: rgba(255, 255, 255, 0.75);
+			}
+
+			.project-resource-panel a {
+				color: #8af3dc;
+			}
+
+			.project-resource-panel code {
+				display: block;
+				margin: 0.75em 0;
+				padding: 1em;
+				overflow-wrap: anywhere;
+				border-radius: 6px;
+				background: rgba(0, 0, 0, 0.25);
+				font-size: 0.78em;
+				line-height: 1.7;
+				white-space: pre-wrap;
+			}
+
+			.project-note {
+				margin: 1em 0 0;
+				color: rgba(255, 255, 255, 0.6);
+				font-size: 0.8em;
+			}
+
+			@media screen and (max-width: 736px) {
+				.production-project {
+					padding: 1.25em;
+				}
+
+				.project-flow {
+					grid-template-columns: repeat(2, minmax(0, 1fr));
+				}
+
+				.project-capabilities,
+				.project-resources {
+					grid-template-columns: 1fr;
+				}
+			}
+		</style>
 	</head>
 	<body class="is-preload">
 		<div id="page-wrapper">
@@ -68,6 +216,81 @@
 									<h3 class="major">Cap</h3>
 									<p>Covers the tip between uses to help protect it from drying out.</p>
 								</article>
+							</section>
+
+							<section class="production-project" aria-labelledby="line-project-title">
+								<span class="project-kicker">FINAL PROJECT</span>
+								<h3 class="major" id="line-project-title">Ink Marker Production Line</h3>
+								<p class="project-intro">This project turns marker making into a complete, classroom-scale production system. Follow each component from preparation and quality checks through assembly, packaging, storage, and shipment.</p>
+
+								<ul class="project-tags" aria-label="Project technologies">
+									<li>Python</li>
+									<li>Browser HMI</li>
+									<li>SQLite CMMS</li>
+									<li>InfluxDB</li>
+									<li>Grafana</li>
+									<li>Docker</li>
+								</ul>
+
+								<h4>Production flow</h4>
+								<div class="project-flow" aria-label="Production flow: components, assembly, quality control, packaging, shipment">
+									<span>Components</span>
+									<span>Assembly</span>
+									<span>Quality check</span>
+									<span>Packaging</span>
+									<span>Storage &amp; shipping</span>
+								</div>
+
+								<h4>What the system includes</h4>
+								<div class="project-capabilities">
+									<article class="project-capability">
+										<h4>Production controls</h4>
+										<p>Start, stop, and reset the simulated line; monitor component bins, production stages, finished stock, and shipments.</p>
+									</article>
+									<article class="project-capability">
+										<h4>Quality &amp; traceability</h4>
+										<p>Inspect completed markers, track pass and reject counts, and review rejection reasons. The simulator rejects every 13th marker for low ink flow.</p>
+									</article>
+									<article class="project-capability">
+										<h4>Maintenance / CMMS</h4>
+										<p>Create preventive or corrective work orders, set priorities, and safely place the line in maintenance mode until work is completed.</p>
+									</article>
+									<article class="project-capability">
+										<h4>SCADA &amp; Grafana</h4>
+										<p>View simulated machine tags and alarms, while InfluxDB stores telemetry for Grafana panels. The system is a simulation, not connected to physical equipment.</p>
+									</article>
+								</div>
+
+								<h4>Run it locally</h4>
+								<div class="project-resources">
+									<article class="project-resource-panel">
+										<h4>Start the complete system</h4>
+										<p>Clone the project, create your local settings from the example, then launch the Docker services:</p>
+										<code>git clone https://github.com/mazmarz777/final-project.git
+cd final-project
+Copy-Item .env.example .env
+docker compose up --build</code>
+										<p>After startup, open the HMI at <a href="http://localhost:18080">localhost:18080</a>, Grafana at <a href="http://localhost:13000">localhost:13000</a>, or InfluxDB at <a href="http://localhost:18086">localhost:18086</a>.</p>
+										<p class="project-note">The HMI and dashboards require the local Docker backend and databases; they do not run as a standalone static webpage. Set private passwords and tokens in your local .env file, and never publish that file.</p>
+										<ul class="actions">
+											<li><a class="button primary" href="https://github.com/mazmarz777/final-project/blob/main/README.md" target="_blank" rel="noopener noreferrer">Full setup guide</a></li>
+										</ul>
+									</article>
+
+									<article class="project-resource-panel">
+										<h4>Browse the project files</h4>
+										<ul>
+											<li><a href="https://github.com/mazmarz777/final-project/blob/main/index.html" target="_blank" rel="noopener noreferrer">Browser HMI</a></li>
+											<li><a href="https://github.com/mazmarz777/final-project/tree/main/backend" target="_blank" rel="noopener noreferrer">Python backend: production line, API, CMMS, InfluxDB, and data models</a></li>
+											<li><a href="https://github.com/mazmarz777/final-project/tree/main/tests" target="_blank" rel="noopener noreferrer">Automated tests</a></li>
+											<li><a href="https://github.com/mazmarz777/final-project/blob/main/docker-compose.yml" target="_blank" rel="noopener noreferrer">Docker Compose services</a></li>
+											<li><a href="https://github.com/mazmarz777/final-project/blob/main/Dockerfile" target="_blank" rel="noopener noreferrer">HMI Docker image</a></li>
+											<li><a href="https://github.com/mazmarz777/final-project/tree/main/grafana" target="_blank" rel="noopener noreferrer">Grafana dashboard and provisioning</a></li>
+											<li><a href="https://github.com/mazmarz777/final-project/blob/main/.env.example" target="_blank" rel="noopener noreferrer">Example environment settings</a></li>
+											<li><a href="https://github.com/mazmarz777/final-project" target="_blank" rel="noopener noreferrer">Complete project repository</a></li>
+										</ul>
+									</article>
+								</div>
 							</section>
 
 							<ul class="actions">
