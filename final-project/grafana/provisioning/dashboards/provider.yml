@@ -1,0 +1,11 @@
+apiVersion: 1
+
+providers:
+  - name: Marker Production
+    orgId: 1
+    folder: Manufacturing
+    type: file
+    disableDeletion: false
+    editable: true
+    options:
+      path: /var/lib/grafana/dashboards
